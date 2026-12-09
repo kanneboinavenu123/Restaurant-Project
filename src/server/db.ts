@@ -21,7 +21,10 @@ interface LocalStoreData {
   adminPasscodeHash: string | null;
 }
 
-const DATA_DIR = path.resolve(process.cwd(), 'data');
+const DATA_DIR =
+  process.env.VERCEL === '1'
+    ? path.join('/tmp', 'urban-spoon-data')
+    : path.resolve(process.cwd(), 'data');
 const STORE_PATH = path.join(DATA_DIR, 'urban-spoon-db.json');
 
 let mode: 'mongodb' | 'local-store' = 'local-store';
@@ -79,9 +82,11 @@ export async function initializeDatabase(): Promise<'mongodb' | 'local-store'> {
   const mongoUri = process.env.MONGODB_URI?.trim();
   if (mongoUri) {
     try {
-      await mongoose.connect(mongoUri, {
-        serverSelectionTimeoutMS: 5000,
-      });
+      if (mongoose.connection.readyState !== 1) {
+        await mongoose.connect(mongoUri, {
+          serverSelectionTimeoutMS: 5000,
+        });
+      }
       mode = 'mongodb';
       await seedMongoIfEmpty();
       return mode;
