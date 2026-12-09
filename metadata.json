@@ -1,0 +1,6 @@
+{
+  "name": "Urban Spoon",
+  "description": "Contemporary seasonal bistro offering categorized menus, restaurant details, and online table inquiry management.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
